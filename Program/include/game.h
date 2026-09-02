@@ -3,14 +3,18 @@
 
 #include "maze.h"
 #include "player.h"
+#include "graphics.h"
 
 class Game {
 public:
-    Game(int size){
-        _player = Player();
-        _maze = Maze(size);
+    Game(int size): _maze(Maze(size)), _player(Player()) {
+
         //TODO
     }
+  
+   /* shoot_frame(){
+        _maze;
+    }*/
 
 private:
     Player _player;

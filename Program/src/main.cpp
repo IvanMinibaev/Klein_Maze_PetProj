@@ -1,7 +1,8 @@
 #include <cstdint>
 #include <iostream>
 #include "../minifb/include/MiniFB.h"
-#include <renderer.h>
+#include "game.h"
+//#include <renderer.h>
 
 // Размеры окна
 const int WIDTH = 640;
@@ -9,7 +10,7 @@ const int HEIGHT = 480;
 
 // Глобальные флаги для состояния клавиш (нужны для колбэка)
 bool up = false, down = false, left = false, right = false;
-bool running = true;
+bool game_is_running = true;
 
 // Колбэк для клавиатуры - вызывается при каждом нажатии/отпускании клавиши
 // key - код клавиши, isPressed - true (нажата) или false (отпущена)
@@ -20,10 +21,31 @@ void keyCallback(mfb_window *window, mfb_key key, mfb_key_mod mod, bool isPresse
     if (key == MFB_KB_KEY_LEFT) left = isPressed;
     if (key == MFB_KB_KEY_RIGHT) right = isPressed;
     // Выход по ESC
-    if (key == MFB_KB_KEY_ESCAPE && isPressed) running = false;
+    if (key == MFB_KB_KEY_ESCAPE && isPressed) game_is_running = false;
 }
 
 int main() {
+
+    Graphics gr(256, 256);
+
+    mfb_window *window = mfb_open("Arrow Keys Game", WIDTH, HEIGHT);
+    if (!window) {
+        std::cerr << "Failed to open window!" << std::endl;
+        //delete[] buffer;
+        return -1;
+    }
+
+    mfb_set_keyboard_callback(window, keyCallback);
+
+    //while (game_is_running)
+    //{
+    mfb_update(window, gr.buffer());
+   // }
+
+    mfb_close(window);
+    return 0;
+}
+/*
     // 1. Создаем буфер для пикселей (массив цветов)
     // Каждый пиксель - 32-битное число в формате 0xAARRGGBB
     // AA - прозрачность (не используется), RR - красный, GG - зеленый, BB - синий
@@ -103,3 +125,4 @@ int main() {
     std::cout << "Exited!" << std::endl;
     return 0;
 }
+    */
